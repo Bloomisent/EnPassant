@@ -1,6 +1,5 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_render.h>
-#include <iostream>
 
 #include "include/handler.hpp"
 
@@ -13,17 +12,11 @@ int main() {
     HandlerTupleOne* init = Init_Prog("Space Simulator 2", window_size);
     SDL_Window* window = init->win;
     SDL_Renderer* renderer = init->rend;
-
-    bool running = true;
-    SDL_Event event;
+    bool *running = &(init->running);
 
     // Main loop
-    while (running) {
-        while (SDL_PollEvent(&event)) {
-            if (event.type == SDL_QUIT) {
-                running = false;
-            }
-        }
+    while (*running) {
+        Receive_Events(init);
 
         // Clear screen with dark blue
         SDL_SetRenderDrawColor(renderer, 25, 40, 65, 255);

@@ -1,13 +1,14 @@
 #include <SDL2/SDL.h>
-
+#include <SDL2/SDL_events.h>
 #include <SDL2/SDL_render.h>
+
 #include <iostream>
 #include <cstdlib>
 
 #include "../include/handler.hpp"
 
-HandlerTupleOne* HandlerTupleOne_Create(SDL_Window* win, SDL_Renderer* rend) {
-    HandlerTupleOne* t = new HandlerTupleOne{win, rend};
+HandlerTupleOne* HandlerTupleOne_Create(SDL_Window* win, SDL_Renderer* rend, SDL_Event event) {
+    HandlerTupleOne* t = new HandlerTupleOne{win, rend, event, true};
     return t;
 }
 
@@ -37,10 +38,24 @@ HandlerTupleOne* Init_Prog(const char* title, Vector2 size){
         window, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC
     );
 
-    return HandlerTupleOne_Create(window, renderer);
+    SDL_Event event;
+
+    return HandlerTupleOne_Create(window, renderer, event);
 }
 
 void Exit_Prog(void){
     SDL_Quit();
+    return (void)0;
+}
+
+
+void Receive_Events(HandlerTupleOne* t){
+    SDL_Event event = t->event;
+    while (SDL_PollEvent(&event)) {
+        if (event.type == SDL_QUIT) {
+            t->running = false;
+            std::cout << "quitting.\n";
+        }
+    }
     return (void)0;
 }
