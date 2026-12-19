@@ -16,6 +16,8 @@ add_executable(quist
     src/main.cpp
     src/isrc/handler.cpp
     src/isrc/shader.cpp
+    src/isrc/mesh.cpp
+    src/isrc/primitives.cpp
     third_party/glad/src/glad.c
 )
 target_include_directories(quist PRIVATE third_party/glad/include)
