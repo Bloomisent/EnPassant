@@ -9,7 +9,7 @@ const Vector2 window_size = {
 };
 
 int main() {
-    HandlerTupleOne* init = Init_Prog("Space Simulator 2", window_size);
+    HandlerTupleOne* init = Init_Prog("Quist", window_size);
     SDL_Window* window = init->win;
     SDL_Renderer* renderer = init->rend;
     bool *running = &(init->running);

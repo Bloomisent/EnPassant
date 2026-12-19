@@ -1,3 +1,4 @@
 build/
+git_tools/
 *.txt
 *.sh
