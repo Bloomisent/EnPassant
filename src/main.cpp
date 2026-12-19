@@ -1,5 +1,8 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_render.h>
+#include <SDL2/SDL_video.h>
+
+#include <glad/glad.h>
 
 #include "include/handler.hpp"
 
@@ -11,19 +14,17 @@ const Vector2 window_size = {
 int main() {
     HandlerTupleOne* init = Init_Prog("Quist", window_size);
     SDL_Window* window = init->win;
-    SDL_Renderer* renderer = init->rend;
+    SDL_GLContext context = init->gl;
     bool *running = &(init->running);
 
     // Main loop
     while (*running) {
         Receive_Events(init);
 
-        // Clear screen with dark blue
-        SDL_SetRenderDrawColor(renderer, 25, 40, 65, 255);
-        SDL_RenderClear(renderer);
+        glClearColor(25/255.f, 40/255.f, 65/255.f, 1.0f);
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-        // Present the rendered frame
-        SDL_RenderPresent(renderer);
+        SDL_GL_SwapWindow(window);
     }
 
     // Clean up
