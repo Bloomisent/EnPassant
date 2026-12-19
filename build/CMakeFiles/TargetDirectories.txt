@@ -1,0 +1,3 @@
+/home/jayden/Coding/C++/SpaceSim2/build/CMakeFiles/spacesim2.dir
+/home/jayden/Coding/C++/SpaceSim2/build/CMakeFiles/edit_cache.dir
+/home/jayden/Coding/C++/SpaceSim2/build/CMakeFiles/rebuild_cache.dir

@@ -5,4 +5,4 @@ project(SpaceSim2 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_executable(spacesim2 main.cpp)
+add_executable(spacesim2 src/main.cpp)
