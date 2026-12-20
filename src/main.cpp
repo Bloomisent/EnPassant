@@ -166,9 +166,9 @@ void PanelTwo(void){
             }
             ImGui::Text("Depth: 30");
             ImGui::Text("Score: -4.76");
-            ImGui::TextWrapped("Ke6 f4 d6 fxe5 dxe5 Qe2 Ke7 b4 Bd4 c3 Bb6 d4 exd4 Qf3 Ke8 O-O Qf6");
+            ImGui::TextWrapped("Moves: None");
             if (ImGui::Button("Copy to clipboard")) {
-                ImGui::SetClipboardText("Ke6 f4 d6 fxe5 dxe5 Qe2 Ke7...");
+                ImGui::SetClipboardText("None");
             }
             ImGui::EndTabItem();
         }

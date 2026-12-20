@@ -3,3 +3,4 @@ git_tools/
 third_party/
 .cache/
 *.sh
+*.ini
