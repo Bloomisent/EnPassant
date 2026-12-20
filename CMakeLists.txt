@@ -10,9 +10,10 @@ project(EnPassant LANGUAGES C CXX)
 # Build
 
 find_package(imgui CONFIG REQUIRED)
+find_package(OpenGL REQUIRED)
 
 add_executable(EnPassant
     src/main.cpp
 )
 
-target_link_libraries(EnPassant PRIVATE imgui::imgui)
+target_link_libraries(EnPassant PRIVATE imgui::imgui OpenGL::GL)
